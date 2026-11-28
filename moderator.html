@@ -293,6 +293,12 @@ async function loadMemories() {
   data.forEach(memory => {
     const article = document.createElement('article');
     article.className = 'memory';
+    if (memory.screening_status === 'flagged') {
+    const warning = document.createElement('div');
+    warning.className = 'screening-warning';
+    warning.textContent = '⚠ FLAGGED FOR SCREENING: ' + (memory.screening_reason || 'Requires review');
+    article.appendChild(warning);
+}
 
     const title = document.createElement('h3');
     title.className = 'memory-title';
