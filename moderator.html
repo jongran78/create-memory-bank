@@ -268,8 +268,7 @@ async function loadMemories() {
 
   const { data, error } = await supabase
     .from('memories')
-    .select('id, title, memory_text, memory_type, approximate_date, approximate_location, preservation_reason, confidence_level, emotional_residue, what_remains, created_at, moderation_status')
-    .eq('moderation_status', 'pending')
+    .select('id, title, memory_text, memory_type, approximate_date, approximate_location, preservation_reason, confidence_level, emotional_residue, what_remains, created_at, moderation_status, screening_status, screening_reason')    .eq('moderation_status', 'pending')
     .order('created_at', { ascending: true });
 
   if (error) {
