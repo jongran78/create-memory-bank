@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Bank — Curator</title>
+
+  <style>
+    body {
+      background: #111;
+      color: #ddd;
+      font-family: Georgia, serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: normal;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #888;
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-bottom: 40px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      background: #1c1c1c;
+      color: #ddd;
+      border: 1px solid #444;
+      padding: 14px;
+      margin-bottom: 22px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      background: #ddd;
+      color: #111;
+      border: none;
+      padding: 14px;
+      cursor: pointer;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    button:hover {
+      background: #fff;
+    }
+
+    #message {
+      margin-top: 20px;
+      color: #999;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Memory Bank</h1>
+  <div class="subtitle">CURATOR ACCESS</div>
+
+  <form id="login-form">
+    <label for="email">Email</label>
+    <input type="email" id="email" required autocomplete="username">
+
+    <label for="password">Password</label>
+    <input type="password" id="password" required autocomplete="current-password">
+
+    <button type="submit">ENTER ARCHIVE</button>
+  </form>
+
+  <div id="message"></div>
+</div>
+
+<script type="module">
+import { supabase } from './supabase-config.js';
+
+const form = document.getElementById('login-form');
+const message = document.getElementById('message');
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  message.textContent = 'Authenticating...';
+
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = 'Login failed. Please check your credentials.';
+    return;
+  }
+
+  const curatorId = '541d23e4-4e71-4e43-8f12-1294cbc3a0e7';
+
+  if (data.user.id !== curatorId) {
+    await supabase.auth.signOut();
+    message.textContent = 'Access denied.';
+    return;
+  }
+
+  message.textContent = 'Curator identity verified successfully.';
+});
+</script>
+
+</body>
+</html>
