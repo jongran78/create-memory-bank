@@ -295,11 +295,24 @@ footer {
         <option value="Other">Other</option>
       </select>
     </div>
-    <div class="hint">
-      Your memory is submitted privately. It will not appear in the
-      public archive unless it has been reviewed and approved.
-      Share only what you feel comfortable leaving here.
-    </div>
+<div class="field">
+  <label>PUBLIC SHARING</label>
+
+  <label style="display:flex; align-items:center; gap:12px; text-transform:none; letter-spacing:normal; font-size:14px; cursor:pointer;">
+    <input
+      type="checkbox"
+      id="allowPublic"
+      style="width:18px; height:18px; accent-color:#e8e6e1;"
+    >
+    Allow this memory to be shared publicly
+  </label>
+
+  <div class="hint">
+    Your memory will remain private unless you choose to allow public sharing
+    and it is approved by the curator.
+  </div>
+</div>
+
     <button id="submitButton" type="submit">LEAVE THIS MEMORY</button>
 
   </form>
