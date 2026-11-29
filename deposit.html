@@ -571,6 +571,86 @@ function escapeHTML(value) {
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
 }
+  // Photo selection and thumbnail previews
+const photoInput = document.getElementById('memoryPhotos');
+const photoDropArea = document.getElementById('photoDropArea');
+const photoPreview = document.getElementById('photoPreview');
+
+let selectedPhotos = [];
+
+function displayPhotoPreviews() {
+  photoPreview.innerHTML = '';
+
+  selectedPhotos.forEach((file, index) => {
+    const container = document.createElement('div');
+    container.className = 'photo-preview';
+
+    const img = document.createElement('img');
+    img.src = URL.createObjectURL(file);
+    img.alt = 'Selected photo preview';
+
+    const name = document.createElement('div');
+    name.className = 'photo-preview-name';
+    name.textContent = file.name;
+
+    const remove = document.createElement('button');
+    remove.className = 'photo-remove';
+    remove.type = 'button';
+    remove.textContent = 'REMOVE';
+
+    remove.addEventListener('click', () => {
+      selectedPhotos.splice(index, 1);
+      displayPhotoPreviews();
+    });
+
+    container.appendChild(img);
+    container.appendChild(name);
+    container.appendChild(remove);
+
+    photoPreview.appendChild(container);
+  });
+}
+
+function addPhotos(files) {
+  const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
+  for (const file of files) {
+    if (!validTypes.includes(file.type)) {
+      alert('Please select a JPEG, PNG, or WebP image.');
+      continue;
+    }
+
+    if (file.size > 20 * 1024 * 1024) {
+      alert(file.name + ' is larger than 20 MB.');
+      continue;
+    }
+
+    selectedPhotos.push(file);
+  }
+
+  displayPhotoPreviews();
+}
+
+photoInput.addEventListener('change', () => {
+  addPhotos(photoInput.files);
+  photoInput.value = '';
+});
+
+// Drag and drop
+photoDropArea.addEventListener('dragover', (event) => {
+  event.preventDefault();
+  photoDropArea.classList.add('dragover');
+});
+
+photoDropArea.addEventListener('dragleave', () => {
+  photoDropArea.classList.remove('dragover');
+});
+
+photoDropArea.addEventListener('drop', (event) => {
+  event.preventDefault();
+  photoDropArea.classList.remove('dragover');
+  addPhotos(event.dataTransfer.files);
+});
 </script>
 
 </body>
