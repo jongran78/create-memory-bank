@@ -201,6 +201,98 @@ footer {
     gap: 15px;
   }
 }
+  /* Photo upload area */
+.photo-drop-area {
+  border: 1px solid #444;
+  padding: 30px;
+  text-align: center;
+  transition: border-color 0.2s ease;
+}
+
+.photo-drop-area:hover {
+  border-color: #888;
+}
+
+.photo-upload-text p {
+  letter-spacing: 0.15em;
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+
+.photo-upload-text span {
+  color: #777;
+  font-size: 13px;
+}
+
+.photo-select-button {
+  display: inline-block;
+  margin: 15px 0;
+  padding: 12px 24px;
+  border: 1px solid #666;
+  background: transparent;
+  color: #eee;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.photo-select-button:hover {
+  background: #222;
+  border-color: #aaa;
+}
+
+.photo-drop-area.dragover {
+  border-color: #eee;
+  background: #1a1a1a;
+}
+
+.photo-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.photo-preview-grid:empty {
+  display: none;
+}
+
+.photo-preview {
+  position: relative;
+}
+
+.photo-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 1px solid #333;
+}
+
+.photo-preview-name {
+  font-size: 11px;
+  color: #888;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.photo-remove {
+  margin-top: 6px;
+  background: transparent;
+  border: 1px solid #555;
+  color: #aaa;
+  padding: 5px 8px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.photo-remove:hover {
+  color: #fff;
+  border-color: #999;
+}
 </style>
 </head>
 
