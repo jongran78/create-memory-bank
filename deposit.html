@@ -312,18 +312,31 @@ footer {
     and it is approved by the curator.
   </div>
 </div>
+<div class="field photo-upload-field">
+  <label>ATTACH PHOTOS (OPTIONAL)</label>
 
-    <div class="field">
-  <label for="memoryPhotos">ATTACH PHOTOS (OPTIONAL)</label>
-  <input
-    type="file"
-    id="memoryPhotos"
-    accept="image/jpeg,image/png,image/webp"
-    multiple
-  >
-  <div class="hint">
-    You may attach photos to help preserve this memory.
+  <div class="photo-drop-area" id="photoDropArea">
+    <div class="photo-upload-text">
+      <p>DROP PHOTOS HERE</p>
+      <span>or</span>
+    </div>
+
+    <label for="memoryPhotos" class="photo-select-button">
+      CHOOSE PHOTOS
+    </label>
+
+    <input
+      type="file"
+      id="memoryPhotos"
+      accept="image/jpeg,image/png,image/webp"
+      multiple
+      hidden
+    >
+
+    <p class="hint">JPEG, PNG, or WebP · Up to 20 MB per photo</p>
   </div>
+
+  <div class="photo-preview-grid" id="photoPreview"></div>
 </div>
     <button id="submitButton" type="submit">LEAVE THIS MEMORY</button>
 
