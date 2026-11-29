@@ -383,7 +383,7 @@ async function loadMemories() {
     approveButton.textContent = 'APPROVE & PUBLISH';
 
     approveButton.addEventListener('click', () => {
-      moderateMemory(memory.id, 'approved', true, article);
+      moderateMemory(memory.id, 'approved', memory.is_public, article);
     });
 
     const rejectButton = document.createElement('button');
