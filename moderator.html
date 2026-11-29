@@ -288,6 +288,8 @@ async function loadMemories() {
   }
 
   queueCount.textContent = `Pending Memories (${data.length})`;
+  const flaggedTotal = data.filter(memory => memory.screening_status === 'flagged').length;
+  document.getElementById('flagged-count').textContent = `Flagged for review: ${flaggedTotal}`;
 
   if (!data || data.length === 0) {
     container.innerHTML = '';
