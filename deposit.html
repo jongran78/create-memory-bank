@@ -388,7 +388,7 @@ form.addEventListener('submit', async function(event) {
         approximate_date: memoryDate || null,
         approximate_location: memoryPlace || null,
         preservation_reason: preserve || null,
-        is_public: false,
+        is_public: document.getElementById('allowPublic').checked,
         moderation_status: 'pending'
       });
 
