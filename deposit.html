@@ -494,20 +494,22 @@ form.addEventListener('submit', async function(event) {
       throw new Error('Please enter your memory before submitting.');
     }
 
-    // Step 3: Save memory as private and pending
-    const { error: insertError } = await supabase
-      .from('memories')
-      .insert({
-        owner_id: user.id,
-        title: title || null,
-        memory_text: memoryText,
-        memory_type: memoryType,
-        approximate_date: memoryDate || null,
-        approximate_location: memoryPlace || null,
-        preservation_reason: preserve || null,
-        is_public: document.getElementById('allowPublic').checked,
-        moderation_status: 'pending'
-      });
+// Step 3: Save memory as private and pending
+const { data: insertedMemory, error: insertError } = await supabase
+  .from('memories')
+  .insert({
+    owner_id: user.id,
+    title: title || null,
+    memory_text: memoryText,
+    memory_type: memoryType,
+    approximate_date: memoryDate || null,
+    approximate_location: memoryPlace || null,
+    preservation_reason: preserve || null,
+    is_public: document.getElementById('allowPublic').checked,
+    moderation_status: 'pending'
+  })
+  .select('id')
+  .single();
 
     if (insertError) throw insertError;
 
