@@ -298,7 +298,7 @@ async function loadMemories() {
 
   container.innerHTML = '';
 
-  data.forEach((memory, index) => {
+  data.forEach(async (memory, index) => {
     const article = document.createElement('article');
     article.className = 'memory';
 
