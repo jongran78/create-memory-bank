@@ -535,7 +535,7 @@ for (let i = 0; i < selectedPhotos.length; i++) {
     .from('memory_media')
     .insert({
       memory_id: insertedMemory.id,
-      media_type: file.type,
+      media_type: 'image',
       storage_path: filePath
     });
 
