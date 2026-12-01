@@ -545,18 +545,18 @@ for (let i = 0; i < selectedPhotos.length; i++) {
     // Step 4: Confirm success to the visitor
     notice.className = 'notice success';
 
-    notice.innerHTML = `
-      <div class="label">MEMORY RECEIVED</div>
-      <p>Thank you for leaving something behind.</p>
-      <p>
-        Thank you for leaving something behind.
-        Your memory has been preserved privately in Memory Bank.
-        It has not been made publicly visible.
-      </p>
-      <p>
-        It has not been made publicly visible.
-      </p>
-    `;
+notice.innerHTML = `
+  <div class="label">MEMORY RECEIVED</div>
+  <p>Thank you for leaving something behind.</p>
+  <p>
+    Your memory has been preserved in Memory Bank.
+  </p>
+  <p>
+    ${document.getElementById('allowPublic').checked
+      ? 'You have allowed this memory to be considered for public display. It will not appear publicly until approved.'
+      : 'Your memory has been preserved privately. It has not been made publicly visible.'}
+  </p>
+`;
 
     // Clear the form after successful submission
     form.reset();
