@@ -302,6 +302,22 @@ async function loadMemories() {
     article.appendChild(number);
     article.appendChild(title);
     article.appendChild(text);
+    const photoUrls = await loadMemoryPhotos(memory.id);
+
+if (photoUrls.length > 0) {
+  const gallery = document.createElement('div');
+  gallery.className = 'memory-photos';
+
+  photoUrls.forEach(url => {
+    const img = document.createElement('img');
+    img.src = url;
+    img.alt = 'Photo preserved with this memory';
+    img.loading = 'lazy';
+    gallery.appendChild(img);
+  });
+
+  article.appendChild(gallery);
+}
 
     container.appendChild(article);
   });
