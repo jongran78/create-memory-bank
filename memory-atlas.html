@@ -31,6 +31,37 @@ a {
   color: inherit;
   text-decoration: none;
 }
+  /* Memory image viewing */
+.memory-image {
+  cursor: zoom-in;
+  transition: opacity 0.3s ease;
+}
+
+.memory-image:hover {
+  opacity: 0.82;
+}
+
+.image-viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.94);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  cursor: zoom-out;
+}
+
+.image-viewer img {
+  max-width: 95%;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+.image-viewer.active {
+  display: flex;
+}
 
 nav {
   display: flex;
