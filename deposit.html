@@ -512,6 +512,35 @@ const { data: insertedMemory, error: insertError } = await supabase
   .single();
 
     if (insertError) throw insertError;
+    // Step 3.5: Upload photos and link them to this memory
+for (let i = 0; i < selectedPhotos.length; i++) {
+  const file = selectedPhotos[i];
+
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+  const filePath = `${user.id}/${insertedMemory.id}/${Date.now()}-${i}-${safeName}`;
+
+  // Upload photo to private storage
+  const { error: uploadError } = await supabase
+    .storage
+    .from('memory-media')
+    .upload(filePath, file, {
+      contentType: file.type,
+      upsert: false
+    });
+
+  if (uploadError) throw uploadError;
+
+  // Record photo in memory_media table
+  const { error: mediaError } = await supabase
+    .from('memory_media')
+    .insert({
+      memory_id: insertedMemory.id,
+      media_type: file.type,
+      storage_path: filePath
+    });
+
+  if (mediaError) throw mediaError;
+}
 
     // Step 4: Confirm success to the visitor
     notice.className = 'notice success';
