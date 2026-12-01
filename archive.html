@@ -233,7 +233,31 @@ footer {
 import { supabase } from './supabase-config.js';
 
 const container = document.getElementById('memories-container');
+async function loadMemoryPhotos(memoryId) {
+  const { data, error } = await supabase
+    .from('memory_media')
+    .select('storage_path')
+    .eq('memory_id', memoryId);
 
+  if (error || !data || data.length === 0) {
+    return [];
+  }
+
+  const photos = [];
+
+  for (const item of data) {
+    const { data: imageData, error: imageError } = await supabase
+      .storage
+      .from('memory-media')
+      .createSignedUrl(item.storage_path, 3600);
+
+    if (!imageError && imageData?.signedUrl) {
+      photos.push(imageData.signedUrl);
+    }
+  }
+
+  return photos;
+}
 async function loadMemories() {
   const { data, error } = await supabase
     .from('public_archive')
