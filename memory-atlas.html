@@ -615,6 +615,14 @@ L.marker([41.8781, -87.6298])
     Chicago, Illinois<br>
     Fragment 002
   `);
+    // Automatically frame all mapped memories
+memoryMap.fitBounds([
+  [46.8797, -110.3626],
+  [41.8781, -87.6298]
+], {
+  padding: [60, 60],
+  maxZoom: 5
+});
 </script>
 </body>
 </html>
