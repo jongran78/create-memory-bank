@@ -518,6 +518,10 @@ function showImage(index) {
 
   viewerImage.src = image.src;
   viewerImage.alt = image.alt;
+
+  viewerTitle.textContent = image.dataset.title || '';
+  viewerLocation.textContent = image.dataset.location || '';
+
   counter.textContent = `${currentIndex + 1} / ${images.length}`;
   viewer.classList.add('active');
 }
