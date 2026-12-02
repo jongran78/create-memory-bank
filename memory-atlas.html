@@ -453,13 +453,22 @@ footer {
   <div>A COLLECTION OF WHAT REMAINS</div>
 </footer>
 <div class="image-viewer" id="imageViewer">
+
   <button id="prevImage" class="viewer-nav viewer-prev" aria-label="Previous image">←</button>
 
-  <img id="viewerImage" src="" alt="">
+  <div class="viewer-content">
+    <img id="viewerImage" src="" alt="">
+
+    <div class="viewer-caption">
+      <div id="viewerTitle"></div>
+      <div id="viewerLocation"></div>
+    </div>
+  </div>
 
   <button id="nextImage" class="viewer-nav viewer-next" aria-label="Next image">→</button>
 
   <div class="viewer-counter" id="viewerCounter"></div>
+
 </div>
 <script>
 const viewer = document.getElementById('imageViewer');
