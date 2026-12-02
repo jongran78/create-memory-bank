@@ -189,6 +189,43 @@ footer {
     flex-direction: column;
   }
 }
+  /* Image viewer navigation */
+.viewer-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: 1px solid rgba(232,229,220,0.25);
+  color: #e8e5dc;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.viewer-nav:hover {
+  background: rgba(232,229,220,0.12);
+  border-color: rgba(232,229,220,0.6);
+}
+
+.viewer-prev {
+  left: 30px;
+}
+
+.viewer-next {
+  right: 30px;
+}
+
+.viewer-counter {
+  position: absolute;
+  bottom: 25px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(232,229,220,0.65);
+}
 </style>
 </head>
 
