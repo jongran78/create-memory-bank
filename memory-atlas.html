@@ -602,9 +602,20 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 L.marker([46.8797, -110.3626])
   .addTo(memoryMap)
   .bindPopup(`
-    <strong>The long way home</strong><br>
-    Montana, USA<br>
-    Fragment 001
+    <div style="width:220px; font-family:Georgia,serif;">
+      <div style="font-family:Arial,sans-serif; font-size:10px; letter-spacing:2px; color:#92938a;">
+        FRAGMENT / 001
+      </div>
+      <h3 style="font-size:20px; font-weight:normal; margin:10px 0;">
+        The long way home
+      </h3>
+      <div style="font-family:Arial,sans-serif; font-size:10px; color:#92938a; margin-bottom:12px;">
+        MONTANA, USA / SUMMER
+      </div>
+      <p style="line-height:1.6; font-size:13px;">
+        We never took the highway. My father said the mountains looked different when you had time to get lost.
+      </p>
+    </div>
   `);
 
 // Fragment 002 — Chicago
