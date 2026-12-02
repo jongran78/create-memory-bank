@@ -598,6 +598,23 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '&copy; OpenStreetMap contributors',
   maxZoom: 19
 }).addTo(memoryMap);
+    // Fragment 001 — Montana
+L.marker([46.8797, -110.3626])
+  .addTo(memoryMap)
+  .bindPopup(`
+    <strong>The long way home</strong><br>
+    Montana, USA<br>
+    Fragment 001
+  `);
+
+// Fragment 002 — Chicago
+L.marker([41.8781, -87.6298])
+  .addTo(memoryMap)
+  .bindPopup(`
+    <strong>The corner booth</strong><br>
+    Chicago, Illinois<br>
+    Fragment 002
+  `);
 </script>
 </body>
 </html>
