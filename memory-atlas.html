@@ -594,11 +594,10 @@ document.addEventListener('keydown', (event) => {
   <script>
   const memoryMap = L.map('memoryMap').setView([45, -103], 3);
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-    subdomains: 'abcd',
-    maxZoom: 20
-  }).addTo(memoryMap);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap contributors',
+  maxZoom: 19
+}).addTo(memoryMap);
 </script>
 </body>
 </html>
