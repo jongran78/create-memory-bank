@@ -418,5 +418,21 @@ footer {
 <div class="image-viewer" id="imageViewer">
   <img id="viewerImage" src="" alt="">
 </div>
+  <script>
+const viewer = document.getElementById('imageViewer');
+const viewerImage = document.getElementById('viewerImage');
+
+document.querySelectorAll('.memory-image').forEach(image => {
+  image.addEventListener('click', () => {
+    viewerImage.src = image.src;
+    viewerImage.alt = image.alt;
+    viewer.classList.add('active');
+  });
+});
+
+viewer.addEventListener('click', () => {
+  viewer.classList.remove('active');
+});
+</script>
 </body>
 </html>
