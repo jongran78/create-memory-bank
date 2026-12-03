@@ -166,6 +166,48 @@ footer {
   font-size: 12px;
   letter-spacing: 2px;
 }
+  .memory-card {
+  border-top: 1px solid #444;
+  padding: 28px 0;
+  margin-top: 25px;
+}
+
+.memory-card h3 {
+  font-size: 23px;
+  font-weight: normal;
+  margin: 0 0 12px;
+}
+
+.memory-meta {
+  color: #999;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  line-height: 1.8;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.memory-text {
+  color: #ccc;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.memory-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.memory-photos img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid #444;
+}
 
 @media (max-width: 600px) {
   header, footer {
