@@ -298,7 +298,7 @@ async function loadMemories() {
 
   container.innerHTML = '';
 
-  data.forEach(async (memory, index) => {
+  for (const [index, memory] of data.entries()) {
     const article = document.createElement('article');
     article.className = 'memory';
 
@@ -336,7 +336,7 @@ if (photoUrls.length > 0) {
   });
 }
 
-loadMemories();
+loadMemories}
 </script>
 </body>
 </html>
