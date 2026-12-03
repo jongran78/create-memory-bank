@@ -364,9 +364,11 @@ async function displayAccount() {
     return;
   }
 
-  signedInPanel.classList.remove('hidden');
-  accountDetails.textContent = user.email || 'Email linked';
-}
+signedInPanel.classList.remove('hidden');
+document.getElementById('memoriesPanel').classList.remove('hidden');
+accountDetails.textContent = user.email || 'Email linked';
+
+await loadMemories(user.id);
 
 
 // Link an email to the existing anonymous account.
