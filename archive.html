@@ -324,7 +324,7 @@ if (photoUrls.length > 0) {
   photoUrls.forEach(url => {
     const img = document.createElement('img');
     img.src = url;
-    img.alt = 'Photo preserved with this memory';
+    img.alt = 'Photograph submitted as part of the memory: ' + (memory.title || 'Untitled Memory');
     img.loading = 'lazy';
     gallery.appendChild(img);
   });
