@@ -118,8 +118,13 @@ textarea {
   line-height: 1.7;
 }
 
-input:focus, textarea:focus, select:focus {
-  border-color: #aaa;
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible,
+.photo-select-button:focus-visible {
+  outline: 2px solid #e8e6e1;
+  outline-offset: 4px;
 }
 
 select option {
