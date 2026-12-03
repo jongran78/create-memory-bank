@@ -635,12 +635,82 @@ async function loadMemories(userId) {
       const actions = document.createElement('div');
       actions.className = 'memory-actions';
 
-      const editButton = document.createElement('button');
-      editButton.type = 'button';
-      editButton.textContent = 'EDIT MEMORY';
+const editButton = document.createElement('button');
+editButton.type = 'button';
+editButton.textContent = 'EDIT MEMORY';
 
-      actions.appendChild(editButton);
-      card.appendChild(actions);
+actions.appendChild(editButton);
+
+// Delete button
+const deleteButton = document.createElement('button');
+deleteButton.type = 'button';
+deleteButton.textContent = 'DELETE MEMORY';
+
+actions.appendChild(deleteButton);
+
+card.appendChild(actions);
+
+// Delete this memory and its attached photographs.
+deleteButton.addEventListener('click', async () => {
+  const confirmed = confirm(
+    'Are you sure you want to permanently delete this memory and all its attached photographs? This cannot be undone.'
+  );
+
+  if (!confirmed) return;
+
+  deleteButton.disabled = true;
+  deleteButton.textContent = 'DELETING...';
+
+  try {
+    // 1. Remove the actual photo files from Supabase Storage.
+    if (photos && photos.length > 0) {
+      const paths = photos.map(photo => photo.storage_path);
+
+      const { error: storageError } = await supabase
+        .storage
+        .from('memory-media')
+        .remove(paths);
+
+      if (storageError) throw storageError;
+    }
+
+    // 2. Remove the photo records from the database.
+    const { error: mediaError } = await supabase
+      .from('memory_media')
+      .delete()
+      .eq('memory_id', memory.id);
+
+    if (mediaError) throw mediaError;
+
+    // 3. Delete the memory itself, restricted to its owner.
+    const { data: deletedMemory, error: memoryError } = await supabase
+      .from('memories')
+      .delete()
+      .eq('id', memory.id)
+      .eq('owner_id', userId)
+      .select('id')
+      .maybeSingle();
+
+    if (memoryError) throw memoryError;
+
+    if (!deletedMemory) {
+      throw new Error('The memory could not be deleted. Please refresh and try again.');
+    }
+
+    await loadMemories(userId);
+
+  } catch (error) {
+    console.error('Memory deletion error:', error);
+
+    alert(
+      'The memory could not be completely deleted: ' +
+      (error.message || 'An unexpected error occurred.')
+    );
+
+    deleteButton.disabled = false;
+    deleteButton.textContent = 'DELETE MEMORY';
+  }
+});
 
       // Create the editing form.
       const editForm = document.createElement('form');
