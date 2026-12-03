@@ -631,7 +631,6 @@ async function loadMemories(userId) {
         card.appendChild(photoGrid);
       }
 
-   
       // Add an Edit button.
       const actions = document.createElement('div');
       actions.className = 'memory-actions';
@@ -761,7 +760,7 @@ async function loadMemories(userId) {
       });
 
       memoryList.appendChild(card);
-
+    }
 
   } catch (error) {
     console.error('Memory loading error:', error);
