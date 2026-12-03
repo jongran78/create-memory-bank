@@ -458,7 +458,119 @@ document.getElementById('signOutButton').addEventListener(
     await displayAccount();
   }
 );
+// Load memories belonging to this contributor.
+async function loadMemories(userId) {
+  const memoryList = document.getElementById('memoryList');
+  memoryList.textContent = 'Loading your memories...';
 
+  try {
+    const { data: memories, error } = await supabase
+      .from('memories')
+      .select(`
+        id,
+        title,
+        memory_text,
+        memory_type,
+        approximate_date,
+        approximate_location,
+        is_public,
+        moderation_status,
+        created_at
+      `)
+      .eq('owner_id', userId)
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    memoryList.innerHTML = '';
+
+    if (!memories || memories.length === 0) {
+      memoryList.textContent =
+        'You have not deposited any memories yet.';
+      return;
+    }
+
+    for (const memory of memories) {
+      const card = document.createElement('article');
+      card.className = 'memory-card';
+
+      const heading = document.createElement('h3');
+      heading.textContent = memory.title || 'Untitled memory';
+      card.appendChild(heading);
+
+      const meta = document.createElement('div');
+      meta.className = 'memory-meta';
+
+      const status = memory.moderation_status || 'pending';
+      const sharing = memory.is_public
+        ? 'Public sharing requested'
+        : 'Private';
+
+      meta.textContent =
+        `${status} · ${sharing} · ${memory.memory_type || 'Memory'}`;
+
+      card.appendChild(meta);
+
+      if (memory.approximate_date) {
+        const date = document.createElement('p');
+        date.className = 'memory-meta';
+        date.textContent = `DATE: ${memory.approximate_date}`;
+        card.appendChild(date);
+      }
+
+      if (memory.approximate_location) {
+        const place = document.createElement('p');
+        place.className = 'memory-meta';
+        place.textContent = `PLACE: ${memory.approximate_location}`;
+        card.appendChild(place);
+      }
+
+      const content = document.createElement('p');
+      content.className = 'memory-text';
+      content.textContent = memory.memory_text || '';
+      card.appendChild(content);
+
+      // Retrieve photo records belonging to this memory.
+      const { data: photos, error: photoError } = await supabase
+        .from('memory_media')
+        .select('id, media_type, storage_path')
+        .eq('memory_id', memory.id);
+
+      if (photoError) throw photoError;
+
+      if (photos && photos.length > 0) {
+        const photoGrid = document.createElement('div');
+        photoGrid.className = 'memory-photos';
+
+        for (const photo of photos) {
+          const { data: signedImage, error: signedError } =
+            await supabase.storage
+              .from('memory-media')
+              .createSignedUrl(photo.storage_path, 3600);
+
+          if (signedError) {
+            console.error('Could not load photo:', signedError);
+            continue;
+          }
+
+          const img = document.createElement('img');
+          img.src = signedImage.signedUrl;
+          img.alt = 'Photo attached to this memory';
+          photoGrid.appendChild(img);
+        }
+
+        card.appendChild(photoGrid);
+      }
+
+      memoryList.appendChild(card);
+    }
+
+  } catch (error) {
+    console.error('Memory loading error:', error);
+    memoryList.textContent =
+      'We could not load your memories. Please refresh and try again.';
+  }
+}
 // Refresh the session after an email verification callback.
 async function initialize() {
   const { data } = await supabase.auth.getSession();
