@@ -67,28 +67,37 @@ a {
   display: flex;
 }
 
-nav {
+header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 24px 5%;
+  padding: 28px 6%;
   border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  color: var(--text);
+  text-decoration: none;
   font-family: Arial, sans-serif;
-  font-size: 11px;
-  letter-spacing: 1.5px;
+  font-size: 13px;
+  letter-spacing: 4px;
 }
 
-.nav-links {
+nav {
   display: flex;
-  gap: 24px;
   flex-wrap: wrap;
+  gap: 22px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
 }
 
-.nav-links a {
+nav a {
   color: var(--muted);
+  text-decoration: none;
 }
 
-.nav-links a:hover {
+nav a:hover {
   color: var(--text);
 }
 
