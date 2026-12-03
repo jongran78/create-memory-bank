@@ -556,8 +556,10 @@ notice.innerHTML = `
   </p>
 `;
 
-    // Clear the form after successful submission
-    form.reset();
+// Clear the form and selected photos after successful submission
+form.reset();
+selectedPhotos = [];
+displayPhotoPreviews();
 
     notice.scrollIntoView({
       behavior: 'smooth',
