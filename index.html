@@ -81,7 +81,51 @@ h1 {
   line-height: 1.8;
   color: #b5b5b5;
 }
+.atlas-preview {
+  max-width: 900px;
+  margin-top: 65px;
+}
 
+.atlas-preview a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.atlas-preview img {
+  display: block;
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+.atlas-preview a:hover img {
+  opacity: 1;
+}
+
+.atlas-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 15px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #999;
+}
+
+@media (max-width: 600px) {
+  .atlas-preview img {
+    height: 240px;
+  }
+
+  .atlas-caption {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
 .actions {
   display: flex;
   gap: 15px;
