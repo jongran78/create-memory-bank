@@ -342,13 +342,6 @@ function hidePanels() {
   signedInPanel.classList.add('hidden');
   returnPanel.classList.add('hidden');
 }
-  function hidePanels() {
-  anonymousPanel.classList.add('hidden');
-  signedInPanel.classList.add('hidden');
-  returnPanel.classList.add('hidden');
-  document.getElementById('memoriesPanel').classList.add('hidden');
-}
-
 async function displayAccount() {
   hidePanels();
 
@@ -374,6 +367,7 @@ async function displayAccount() {
   signedInPanel.classList.remove('hidden');
   accountDetails.textContent = user.email || 'Email linked';
 }
+
 
 // Link an email to the existing anonymous account.
 document.getElementById('linkForm').addEventListener(
