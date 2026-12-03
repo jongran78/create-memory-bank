@@ -631,8 +631,137 @@ async function loadMemories(userId) {
         card.appendChild(photoGrid);
       }
 
+   
+      // Add an Edit button.
+      const actions = document.createElement('div');
+      actions.className = 'memory-actions';
+
+      const editButton = document.createElement('button');
+      editButton.type = 'button';
+      editButton.textContent = 'EDIT MEMORY';
+
+      actions.appendChild(editButton);
+      card.appendChild(actions);
+
+      // Create the editing form.
+      const editForm = document.createElement('form');
+      editForm.className = 'memory-edit-form hidden';
+
+      editForm.innerHTML = `
+        <label for="edit-title-${memory.id}">Title</label>
+        <input id="edit-title-${memory.id}" type="text" maxlength="200">
+
+        <label for="edit-text-${memory.id}">Memory</label>
+        <textarea id="edit-text-${memory.id}" required></textarea>
+
+        <label for="edit-date-${memory.id}">Approximate date</label>
+        <input id="edit-date-${memory.id}" type="text" maxlength="100">
+
+        <label for="edit-place-${memory.id}">Approximate location</label>
+        <input id="edit-place-${memory.id}" type="text" maxlength="150">
+
+        <label class="sharing-option">
+          <input id="edit-public-${memory.id}" type="checkbox">
+          Allow this memory to be considered for public display
+        </label>
+
+        <button type="submit">SAVE CHANGES</button>
+        <button type="button" class="cancel-edit">CANCEL</button>
+        <p class="account-status edit-message" aria-live="polite"></p>
+      `;
+
+      // Populate the form with the existing memory information.
+      editForm.querySelector(`#edit-title-${memory.id}`).value =
+        memory.title || '';
+
+      editForm.querySelector(`#edit-text-${memory.id}`).value =
+        memory.memory_text || '';
+
+      editForm.querySelector(`#edit-date-${memory.id}`).value =
+        memory.approximate_date || '';
+
+      editForm.querySelector(`#edit-place-${memory.id}`).value =
+        memory.approximate_location || '';
+
+      editForm.querySelector(`#edit-public-${memory.id}`).checked =
+        memory.is_public;
+
+      card.appendChild(editForm);
+
+      // Show or hide the editing form.
+      editButton.addEventListener('click', () => {
+        editForm.classList.toggle('hidden');
+      });
+
+      editForm.querySelector('.cancel-edit').addEventListener(
+        'click', () => {
+          editForm.classList.add('hidden');
+        }
+      );
+
+      // Save changes to Supabase.
+      editForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const saveButton = editForm.querySelector(
+          'button[type="submit"]'
+        );
+
+        const message = editForm.querySelector('.edit-message');
+
+        saveButton.disabled = true;
+        saveButton.textContent = 'SAVING...';
+
+        try {
+          const updates = {
+            title: editForm.querySelector(
+              `#edit-title-${memory.id}`
+            ).value.trim() || null,
+
+            memory_text: editForm.querySelector(
+              `#edit-text-${memory.id}`
+            ).value.trim(),
+
+            approximate_date: editForm.querySelector(
+              `#edit-date-${memory.id}`
+            ).value.trim() || null,
+
+            approximate_location: editForm.querySelector(
+              `#edit-place-${memory.id}`
+            ).value.trim() || null,
+
+            is_public: editForm.querySelector(
+              `#edit-public-${memory.id}`
+            ).checked
+          };
+
+          if (!updates.memory_text) {
+            throw new Error('Please enter your memory.');
+          }
+
+          const { error } = await supabase
+            .from('memories')
+            .update(updates)
+            .eq('id', memory.id)
+            .eq('owner_id', userId);
+
+          if (error) throw error;
+
+          message.textContent = 'Your changes have been saved.';
+
+          await loadMemories(userId);
+
+        } catch (error) {
+          message.textContent =
+            error.message || 'Could not save your changes.';
+        } finally {
+          saveButton.disabled = false;
+          saveButton.textContent = 'SAVE CHANGES';
+        }
+      });
+
       memoryList.appendChild(card);
-    }
+
 
   } catch (error) {
     console.error('Memory loading error:', error);
