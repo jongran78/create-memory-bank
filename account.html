@@ -575,10 +575,30 @@ async function loadMemories(userId) {
         ? 'Public sharing requested'
         : 'Private';
 
-      meta.textContent =
-        `${status} · ${sharing} · ${memory.memory_type || 'Memory'}`;
+meta.textContent =
+  `${status} · ${sharing} · ${memory.memory_type || 'Memory'}`;
 
-      card.appendChild(meta);
+card.appendChild(meta);
+
+// Explain the memory's current status.
+const statusExplanation = document.createElement('p');
+statusExplanation.className = 'account-status';
+
+if (status === 'pending') {
+  statusExplanation.textContent =
+    'Your memory has been received and is awaiting curator review.';
+} else if (status === 'approved' && memory.is_public) {
+  statusExplanation.textContent =
+    'Your memory has been approved for public display.';
+} else if (status === 'approved' && !memory.is_public) {
+  statusExplanation.textContent =
+    'Your memory has been approved but remains private.';
+} else {
+  statusExplanation.textContent =
+    'Your memory is currently being reviewed or moderated.';
+}
+
+card.appendChild(statusExplanation);
 
       if (memory.approximate_date) {
         const date = document.createElement('p');
