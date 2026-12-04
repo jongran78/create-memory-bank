@@ -752,7 +752,10 @@ deleteButton.addEventListener('click', async () => {
           <input id="edit-public-${memory.id}" type="checkbox">
           Allow this memory to be considered for public display
         </label>
-
+<p class="account-status">
+  Changes to an approved public memory will require curator review
+  before it appears in the Archive again.
+</p>
         <button type="submit">SAVE CHANGES</button>
         <button type="button" class="cancel-edit">CANCEL</button>
         <p class="account-status edit-message" aria-live="polite"></p>
